@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap');
+
+:root {
+	--ink: #27231f;
+	--muted: #766b61;
+	--cream: #f7f2eb;
+	--gold: #b28348;
+	--line: #ded3c6;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+	color: var(--ink);
+	background: var(--cream);
+	font-family: 'Montserrat', sans-serif;
+}
+
+.main-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 28px 32px;
+	border-bottom: 1px solid var(--line);
+}
+
+.logo {
+	color: var(--ink);
+	font-family: 'Cormorant Garamond', serif;
+	font-size: 2rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.main-header__nav ul {
+	display: flex;
+	gap: 30px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color:blueviolet
+}
+
+.main-header__nav a {
+	position: relative;
+	color:blueviolet;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.main-header__nav a:hover,
+.main-header__nav a.active {
+	color: var(--gold);
+}
+
+.main-header__nav a.active::after {
+	position: absolute;
+	right: 0;
+	bottom: -10px;
+	left: 0;
+	height: 2px;
+	background: var(--gold);
+	content: '';
+}
+
+.hero {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: clamp(100px, 18vh, 190px) 32px;
+	background: radial-gradient(circle at 75% 40%, #ead9c4 0, transparent 32%);
+}
+
+.eyebrow {
+	color: var(--gold);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+h1 {
+	max-width: 650px;
+	margin: 14px 0 20px;
+	font-family: 'Cormorant Garamond', serif;
+	font-size: clamp(4rem, 9vw, 8rem);
+	line-height: 0.85;
+	font-weight: 600;
+}
+
+.hero > p:not(.eyebrow) {
+	max-width: 390px;
+	color: var(--muted);
+	line-height: 1.8;
+}
+
+.button {
+	display: inline-block;
+	margin-top: 25px;
+	padding: 15px 22px;
+	color: #fff;
+	background: var(--ink);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+@media (max-width: 620px) {
+	.main-header {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 20px;
+		padding: 22px 20px;
+	}
+
+	.main-header__nav ul {
+		flex-wrap: wrap;
+		gap: 16px 22px;
+	}
+
+	.hero {
+		padding: 90px 20px;
+	}
+}
